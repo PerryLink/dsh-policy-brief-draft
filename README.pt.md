@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-policy-brief-draft-hero-en-dark.webp">
-  <img src="docs/assets/dsh-policy-brief-draft-hero-en-light.webp" width="100%" alt="Imagem do dsh-policy-brief-draft: no topo, a lista de verificação de elementos do relatório (cabeçalho title / recipient / draftedAt / classification; a linha 1 tem o ponto-chave vazio, a evidência preenchida e os dados de 2026-02-28); no meio, os três tetos por tipo de respaldo — direct PB-001/003/004/007 com teto error, derived-from-principle PB-002/006/008 com teto warn, institutional-configuration PB-005 com teto info (maxDays=0 significa skipped); embaixo, o cartão do achado PB-001 (linha 1, point vazio) e skipped 2">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-light.webp" width="100%" alt="Imagem do dsh-policy-brief-draft: no topo, a lista de verificação de elementos do relatório (cabeçalho title / recipient / draftedAt / classification; a linha 1 tem o ponto-chave vazio, a evidência preenchida e os dados de 2026-02-28); no meio, os três tetos por tipo de respaldo — direct PB-001/003/004/007 com teto error, derived-from-principle PB-002/006/008 com teto warn, institutional-configuration PB-005 com teto info (maxDays=0 significa skipped); embaixo, o cartão do achado PB-001 (linha 1, point vazio) e skipped 2">
 </picture>
 
 # dsh-policy-brief-draft
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-policy-brief-draft
 O `dsh-policy-brief-draft` lê uma lista de verificação de elementos de um relatório de política (ou de um estudo) —o cabeçalho do documento mais uma linha por seção— e verifica a completude e a coerência interna dessa lista: se cada seção expõe o seu ponto, se um ponto tem evidência de apoio, se a evidência cita uma fonte, se a data-limite dos dados é analisável e não é posterior à data de revisão, se os dados caem dentro da janela de atualidade que você configurar, se uma recomendação nomeia quem a executaria, se o cabeçalho declara o título do relatório e o seu destinatário e se não há número de seção repetido. Devolve a lista do que está incoerente, onde e o que corrigir; não modifica o original, não faz requisições de rede e não chama nenhum modelo. Não decide se um ponto está certo, se a evidência é suficiente, se uma recomendação é viável, se os dados são confiáveis ou se o relatório deve ser enviado: esses são juízos sobre a qualidade da pesquisa e o valor para a decisão, e ficam deliberadamente fora do seu escopo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-policy-brief-draft-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-policy-brief-draft-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-policy-brief-draft: à esquerda, a lista de verificação (cabeçalho title / recipient / draftedAt / classification e rows[] com point, evidence, sourceRef, dataAsOf, recommendation, implementer, sectionNo, section, risk, drafter); no centro, as 8 regras empilhadas sob os três tetos — direct com teto error, derived-from-principle com teto warn, institutional-configuration com teto info, e PB-005 em skipped enquanto maxDays=0; à direita, o relatório com summary (error 1 / warn 0 / info 0), issues[] com PB-001 apontando a linha 1 com point vazio e skipped[] com PB-005 e PB-006; o rodapé lembra que o original é somente leitura e que a conclusão fica com quem revisa">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-policy-brief-draft: à esquerda, a lista de verificação (cabeçalho title / recipient / draftedAt / classification e rows[] com point, evidence, sourceRef, dataAsOf, recommendation, implementer, sectionNo, section, risk, drafter); no centro, as 8 regras empilhadas sob os três tetos — direct com teto error, derived-from-principle com teto warn, institutional-configuration com teto info, e PB-005 em skipped enquanto maxDays=0; à direita, o relatório com summary (error 1 / warn 0 / info 0), issues[] com PB-001 apontando a linha 1 com point vazio e skipped[] com PB-005 e PB-006; o rodapé lembra que o original é somente leitura e que a conclusão fica com quem revisa">
 </picture>
 
-![dsh-policy-brief-draft: execução real de terminal](docs/assets/dsh-policy-brief-draft-demo.gif)
+![dsh-policy-brief-draft: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 
