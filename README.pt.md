@@ -11,7 +11,7 @@
 
 Um plugin de verificação para o DeepSeek Harness, feito para pesquisadores de políticas e gabinetes de redação: entra uma lista de verificação de elementos do relatório (o cabeçalho do documento mais uma linha por seção), e um pacote de regras com citações literais (PB-001…PB-008) lista apenas as divergências que o próprio material permite apontar —sem tocar no original, sem requisições de rede e sem chamar nenhum modelo.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
