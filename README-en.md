@@ -7,7 +7,7 @@
 
 # dsh-policy-brief-draft
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check a policy brief element by element — completeness and data freshness — and get back which row, which column and what is missing, with the verdict left to the reviewer.**
 
@@ -266,6 +266,15 @@ Column names are matched case-insensitively and ignoring spaces, underscores and
 Rule data lives in `rules/policy-brief-draft.yaml`, separate from the code. Every rule carries the document, its number, the clause in the source's own numbering, a verbatim `excerpt`, a source URL and a basis kind (`kind`). The load-time guard enforces that an `excerpt` is a real quotation of at least eight characters, and that a check based only on a derived principle (`derived-from-principle`, severity capped at `warn`) or on institutional configuration (`institutional-configuration`, capped at `info`) is never labelled `error`. A pack that overstates its basis fails at load instead of producing a confident-looking report.
 
 The cited clauses come from the Regulations on the Handling of Official Documents in Party and Government Organs (Zhongbanfa [2012] No. 14): article 8(10), article 9 (including (7) title and (8) principal recipient), article 19(2)(3) and article 20(4). The boundaries confirmed during verification, and the conclusions deliberately not drawn, are recorded in `rules/evidence/`, in particular `clause-verification-gongwen-tiaoli-direct.md` and `clause-verification.md`.
+
+## What it does not do
+
+- **It does not issue a verdict.** The report lists differences only; it does not judge whether an argument is correct or novel, whether the evidence is sufficient, whether a recommendation is feasible, whether the title is apt, or whether the addressee is appropriate. A wording guard enforces this, and every report carries a disclaimer.
+- **It does not go online, call a model, or read the cited material.** All checking happens on this machine (pure ESM, no native code, no network requests, no telemetry); the material never leaves your machine.
+- **It does not modify the source material.** The tool only reads the JSON/YAML text you hand it; the original is never written, moved, or overwritten.
+- **It cannot verify a quotation.** It only checks whether the source field is filled in; it does not check that the source exists, says what the brief claims, or matches the figures — a fabricated source still passes `PB-003`.
+- **It does not choose your data-freshness window.** `PB-005` ships with `maxDays: 0`, so it reports itself in `skipped` instead of inventing a number; how old is too old is your institution's editorial policy, and a hit only means the data is older than the window you configured, not that it is unusable.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 8 rules, `PB-001`–`PB-008`, and rules whose basis is only a principle or local configuration may not be marked `error`. Input is JSON/YAML brief checklists only (header plus one row per section): no Excel/Word/PDF, no OCR, and dates that cannot be parsed are reported separately instead of being silently skipped.
 
 ## Compatibility
 

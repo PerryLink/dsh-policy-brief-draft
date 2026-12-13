@@ -265,6 +265,15 @@ Os dados das regras ficam em `rules/policy-brief-draft.yaml`, separados do códi
 
 Os artigos citados vêm do Regulamento sobre o Tratamento de Documentos Oficiais dos Órgãos do Partido e do Governo (Zhongbanfa [2012] n.º 14): artigo 8(10), artigo 9 (incluindo (7) título e (8) destinatário principal), artigo 19(2)(3) e artigo 20(4). Os limites confirmados durante a verificação e as conclusões deliberadamente não extraídas estão em `rules/evidence/`, em particular `clause-verification-gongwen-tiaoli-direct.md` e `clause-verification.md`.
 
+## O que ele não faz
+
+- **Não emite veredito.** O relatório apenas enumera diferenças; não julga se um argumento é correto ou original, se a evidência é suficiente, se uma recomendação é viável, se o título é adequado ou se o destinatário é apropriado. Uma proteção de redação força isso, e todo relatório traz aviso de isenção.
+- **Não acessa a rede, não chama modelo nem lê o material citado.** Toda a verificação acontece na sua máquina (ESM puro, sem código nativo, sem requisições de rede nem telemetria); o material não sai da sua máquina.
+- **Não modifica o material original.** A ferramenta só lê o texto JSON/YAML que você entrega; o original nunca é escrito, movido ou sobrescrito.
+- **Não consegue verificar uma citação.** Ele só verifica se o campo de «fonte» está preenchido; não verifica se a fonte existe, se diz o que o informativo afirma ou se os dados coincidem — uma fonte inventada também passa em `PB-003`.
+- **Não escolhe a sua janela de atualidade dos dados.** `PB-005` vem com `maxDays: 0`, então se reporta em `skipped` em vez de inventar um número; quão antigo é antigo demais é o critério editorial da sua instituição, e um achado só indica que os dados são mais antigos que a janela configurada, não que sejam inutilizáveis.
+- **Suas regras cobrem apenas as cláusulas declaradas no pacote de regras.** Este pacote implementa 8 regras, `PB-001`–`PB-008`, e regras cuja base é apenas um princípio ou a configuração local não podem ser marcadas `error`. Aceita apenas tabelas de verificação JSON/YAML (cabeçalho mais uma linha por seção): não lê Excel/Word/PDF nem faz OCR, e datas que não consegue analisar são relatadas separadamente em vez de omitidas em silêncio.
+
 ## Compatibilidade
 
 | Superfície | Estado |

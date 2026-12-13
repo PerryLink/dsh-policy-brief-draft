@@ -265,6 +265,15 @@ Los datos de las reglas están en `rules/policy-brief-draft.yaml`, separados del
 
 Los artículos citados proceden del Reglamento sobre el tratamiento de documentos oficiales de los órganos del Partido y del Gobierno (Zhongbanfa [2012] n.º 14): artículo 8(10), artículo 9 (incluidos (7) título y (8) destinatario principal), artículo 19(2)(3) y artículo 20(4). Los límites confirmados durante la verificación y las conclusiones deliberadamente no extraídas están en `rules/evidence/`, en particular `clause-verification-gongwen-tiaoli-direct.md` y `clause-verification.md`.
 
+## Lo que no hace
+
+- **No emite un veredicto.** El informe solo enumera diferencias; no juzga si un argumento es correcto o novedoso, si la evidencia es suficiente, si una recomendación es viable, si el título es acertado o si el destinatario es adecuado. Un guardián de redacción lo impone y todo informe incluye el descargo de responsabilidad.
+- **No se conecta a la red, no llama a ningún modelo ni lee el material citado.** Toda la comprobación ocurre en local (ESM puro, sin código nativo, sin peticiones de red ni telemetría); el material no sale de su máquina.
+- **No modifica el material original.** La herramienta solo lee el texto JSON/YAML que usted entrega; el original nunca se escribe, se mueve ni se sobrescribe.
+- **No puede verificar una cita.** Solo comprueba si el campo de «fuente» está rellenado; no comprueba que la fuente exista, que diga lo que el informe afirma, ni que los datos coincidan — una fuente inventada también pasa `PB-003`.
+- **No elige su ventana de frescura de datos.** `PB-005` viene con `maxDays: 0`, así que se reporta en `skipped` en lugar de inventar un número; cuánto es demasiado antiguo es el criterio editorial de su institución, y un hallazgo solo indica que los datos son más antiguos que la ventana configurada, no que no sirvan.
+- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 8 reglas, `PB-001`–`PB-008`, y las reglas cuya base es solo un principio o la configuración local no pueden marcarse `error`. Solo acepta tablas de comprobación JSON/YAML (cabecera más una fila por sección): no lee Excel/Word/PDF ni hace OCR, y las fechas que no puede analizar se informan por separado en lugar de omitirse en silencio.
+
 ## Compatibilidad
 
 | Superficie | Estado |
