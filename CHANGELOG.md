@@ -4,6 +4,10 @@
 
 ## [0.2.20] - 2026-12-13
 
+### Fixed
+
+- Docs: expand `scripts/check-readme-sync.mjs` to all five READMEs and add the missing "current version" lines to the Spanish, Portuguese and Hindi READMEs (`0.2.20`, matching `package.json`).
+
 ### Changed
 
 - README: add an explicit boundary section (`## 它不做什么` / `## What it does not do` / `## Lo que no hace` / `## O que ele não faz` / `## यह क्या नहीं करता`) in all five languages — no verdict on arguments, evidence, recommendations or titles, no network access or model calls and no reading of cited material, the source material stays read-only, no ability to verify a quotation, no built-in freshness window, and JSON/YAML checklists only without OCR. No code/API change.

@@ -1,4 +1,4 @@
-// Two-language README sync gate: the English README must carry the same number
+// Five-language README sync gate: every README must carry the same number
 // of `## ` sections as the Chinese source (README.md), state the published
 // install command, and contain every configuration-table key. Section headings
 // may be translated; the Chinese file is the source of truth.
@@ -7,7 +7,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README-en.md']
+const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-policy-brief-draft'
 
 const failures = []

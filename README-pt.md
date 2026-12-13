@@ -7,6 +7,8 @@
 
 # dsh-policy-brief-draft
 
+Versão atual `0.2.20`。
+
 **Confere um relatório de política elemento por elemento —completude e atualidade dos dados— e devolve qual linha, qual coluna e o que falta, com a conclusão nas mãos do revisor.**
 
 Um plugin de verificação para o DeepSeek Harness, feito para pesquisadores de políticas e gabinetes de redação: entra uma lista de verificação de elementos do relatório (o cabeçalho do documento mais uma linha por seção), e um pacote de regras com citações literais (PB-001…PB-008) lista apenas as divergências que o próprio material permite apontar —sem tocar no original, sem requisições de rede e sem chamar nenhum modelo.
