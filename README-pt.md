@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-light.webp" width="100%" alt="Imagem do dsh-policy-brief-draft: no topo, a lista de verificação de elementos do relatório (cabeçalho title / recipient / draftedAt / classification; a linha 1 tem o ponto-chave vazio, a evidência preenchida e os dados de 2026-02-28); no meio, os três tetos por tipo de respaldo — direct PB-001/003/004/007 com teto error, derived-from-principle PB-002/006/008 com teto warn, institutional-configuration PB-005 com teto info (maxDays=0 significa skipped); embaixo, o cartão do achado PB-001 (linha 1, point vazio) e skipped 2">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-policy-brief-draft: a chamada policy_brief_draft expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>policy_brief_draft</code> — o caminho absoluto do relatório de política de amostra como entrada e o relatório Markdown real da ferramenta como saída (PB-001: a linha 1 tem «point» vazio, nível error; PB-005 não tem regra de atualidade dataAsOf e PB-006 não se aplica porque nenhuma linha cumpre a condição «recommendation», ambas aparecem como não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-policy-brief-draft
 
-Versão atual `0.2.20`。
+Versão atual `0.2.21`。
 
 **Confere um relatório de política elemento por elemento —completude e atualidade dos dados— e devolve qual linha, qual coluna e o que falta, com a conclusão nas mãos do revisor.**
 
@@ -316,6 +315,8 @@ pnpm run build       # tsdown -> lib/index.mjs + lib/index.d.mts
 pnpm run check:readmes   # coerência dos README em cinco idiomas
 node ../scripts/sync-shared.mjs dsh-policy-brief-draft   # atualizar src/shared a partir de ../_shared
 ```
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 O plugin é só dados: `src/model.ts` declara a forma da tabela, o kit compartilhado fornece o leitor e o motor de verificação, e o pacote de regras declara cada verificação. O pacote de regras é dado, não código: substituir `rules/*.yaml` troca o conjunto de regras sem tocar no TypeScript, e o pacote é validado ao carregar em vez de presumido correto. As imagens do README são geradas por programa por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) e podem ser executadas de novo; este plugin não tem UI, então o hero é um banner de 1440×576 gerado por programa (zh/en × claro/escuro) e o diagrama de estrutura `docs/assets/dsh-policy-brief-draft-flow-v5-light.svg` é um SVG escrito à mão (claro e escuro, apenas tokens da superfície de comandos).
 

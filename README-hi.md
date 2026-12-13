@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-light.webp" width="100%" alt="dsh-policy-brief-draft चित्र: ऊपर ब्रीफ़ की तत्व-चेकलिस्ट (हेडर title / recipient / draftedAt / classification; पंक्ति 1 में मुख्य बिंदु खाली है, आधार भरा है, डेटा 2026-02-28 तक); बीच में आधार-प्रकार के तीन सीलिंग — direct PB-001/003/004/007 की सीमा error, derived-from-principle PB-002/006/008 की सीमा warn, institutional-configuration PB-005 की सीमा info (maxDays=0 यानी skipped); नीचे PB-001 का निष्कर्ष कार्ड (पंक्ति 1, point खाली) और skipped 2">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png" width="100%" alt="dsh-policy-brief-draft का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में policy_brief_draft कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>policy_brief_draft</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना नीति-ब्रीफ़ का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (PB-001: पंक्ति 1 में "point" खाली, स्तर error; PB-005 के लिए dataAsOf ताज़गी नियम नहीं है और PB-006 लागू नहीं क्योंकि "recommendation" शर्त वाली कोई पंक्ति नहीं — दोनों "नहीं चला" में)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-policy-brief-draft
 
-वर्तमान संस्करण `0.2.20`।
+वर्तमान संस्करण `0.2.21`।
 
 **नीति ब्रीफ़ के तत्वों की पूर्णता और डेटा-ताज़गी की जाँच खंड-दर-खंड करें — और पाएँ कौन-सी पंक्ति, कौन-सा कॉलम, क्या कम है; निर्णय समीक्षक के हाथ में रहता है।**
 
@@ -316,6 +315,8 @@ pnpm run build       # tsdown -> lib/index.mjs + lib/index.d.mts
 pnpm run check:readmes   # पाँच भाषाओं के README की संगति
 node ../scripts/sync-shared.mjs dsh-policy-brief-draft   # ../_shared से src/shared ताज़ा करें
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 प्लगइन data-only है: `src/model.ts` तालिका का आकार घोषित करता है, साझा किट पढ़ने वाला और जाँच-इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। नियम-पैक डेटा है, कोड नहीं: `rules/*.yaml` बदलने से TypeScript छुए बिना नियम-समुच्चय बदल जाता है, और पैक लोड पर सत्यापित होता है, मान लिया नहीं जाता। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से कार्यक्रमानुसार बनती हैं और दोबारा चलाई जा सकती हैं; इस प्लगइन में UI नहीं है, इसलिए hero कार्यक्रमानुसार बना 1440×576 बैनर है (zh/en × लाइट/डार्क) और संरचना आरेख `docs/assets/dsh-policy-brief-draft-flow-v5-light.svg` हाथ से लिखा SVG है (लाइट और डार्क, केवल कमांड-सतह टोकन)।
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-zh-light.webp" width="100%" alt="dsh-policy-brief-draft 配图：上方是一份要素核对表（表头 title / recipient / draftedAt / classification，第 1 行核心观点为空，支撑依据与数据截止 2026-02-28 已填）；中间按依据类型分成三档天花板——direct 的 PB-001/003/004/007 封顶 error，derived-from-principle 的 PB-002/006/008 封顶 warn，institutional-configuration 的 PB-005 封顶 info（maxDays=0 即 skipped）；下方是 PB-001 差异卡（第 1 行 point 为空）与 skipped 2 条">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png" width="100%" alt="dsh-policy-brief-draft 真实工具结果卡片：DeepSeek Harness Web UI 中 policy_brief_draft 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>policy_brief_draft</code> 工具结果的真实渲染——输入是样例政策专报的绝对路径，输出是工具真实返回的 Markdown 核对报告（PB-001：第 1 行「point」为空，级别 error；PB-005 未配置 dataAsOf 新鲜度、PB-006 材料中没有满足 recommendation 条件的行，两项列入未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-policy-brief-draft
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **逐行核对政策专报的要素齐备与数据新鲜度——输出「哪一行、哪一栏、差什么」的清单，结论留给审核人。**
 
@@ -316,6 +315,8 @@ pnpm run build       # tsdown -> lib/index.mjs + lib/index.d.mts
 pnpm run check:readmes   # 五语 README 一致性
 node ../scripts/sync-shared.mjs dsh-policy-brief-draft   # 从 ../_shared 刷新 src/shared
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 插件是 data-only：`src/model.ts` 声明表形，共享 kit 提供读取器与检查引擎，规则包声明每一条检查。规则包是数据不是代码：改 `rules/*.yaml` 即切换规则集，无需动 TypeScript；规则包在加载期校验，而非被信任。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行；本插件无 UI，hero 为程序合成的 1440×576 横幅（中英 × 深浅四版），结构图 `docs/assets/dsh-policy-brief-draft-flow-v5-light.svg` 为手写 SVG（深浅双版，图内仅命令面 token）。
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-hero-en-light.webp" width="100%" alt="dsh-policy-brief-draft hero: a brief element checklist on top (header title / recipient / draftedAt / classification; row 1 has a blank key point, evidence filled, data as of 2026-02-28); the middle stacks the three evidence-kind ceilings — direct PB-001/003/004/007 capped at error, derived-from-principle PB-002/006/008 capped at warn, institutional-configuration PB-005 capped at info (maxDays=0 means skipped); the bottom is the PB-001 finding card (row 1 point blank) plus skipped 2">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png" width="100%" alt="dsh-policy-brief-draft real tool-result card: the policy_brief_draft call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>policy_brief_draft</code> tool result — the absolute path of the sample policy brief as input and the tool's genuine Markdown check report as output (PB-001: row 1 has an empty "point", error level; PB-005 has no dataAsOf freshness rule and PB-006 does not apply because no row meets the "recommendation" condition, both listed as not run). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-policy-brief-draft
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check a policy brief element by element — completeness and data freshness — and get back which row, which column and what is missing, with the verdict left to the reviewer.**
 
@@ -316,6 +315,8 @@ pnpm run build       # tsdown -> lib/index.mjs + lib/index.d.mts
 pnpm run check:readmes   # five-language README consistency
 node ../scripts/sync-shared.mjs dsh-policy-brief-draft   # refresh src/shared from ../_shared
 ```
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The plugin is data-only: `src/model.ts` declares the table shape, the shared kit supplies the reader and the check engine, and the rule pack declares every check. The rule pack is data, not code: replacing `rules/*.yaml` switches the rule set without touching TypeScript, and the pack is validated on load rather than trusted. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) and are safe to re-run; this plugin has no UI, so the hero is a rendered 1440×576 banner (zh/en × light/dark) and the structure diagram `docs/assets/dsh-policy-brief-draft-flow-v5-light.svg` is a hand-written SVG pair (light and dark, command-surface tokens only).
 
