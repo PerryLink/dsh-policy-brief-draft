@@ -45,9 +45,9 @@ O `dsh-policy-brief-draft` lê uma lista de verificação de elementos de um rel
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-policy-brief-draft: à esquerda, a lista de verificação (cabeçalho title / recipient / draftedAt / classification e rows[] com point, evidence, sourceRef, dataAsOf, recommendation, implementer, sectionNo, section, risk, drafter); no centro, as 8 regras empilhadas sob os três tetos — direct com teto error, derived-from-principle com teto warn, institutional-configuration com teto info, e PB-005 em skipped enquanto maxDays=0; à direita, o relatório com summary (error 1 / warn 0 / info 0), issues[] com PB-001 apontando a linha 1 com point vazio e skipped[] com PB-005 e PB-006; o rodapé lembra que o original é somente leitura e que a conclusão fica com quem revisa">
 </picture>
 
-![dsh-policy-brief-draft: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-demo.gif)
+![dsh-policy-brief-draft: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 
@@ -122,7 +122,7 @@ lista do relatório (JSON/YAML) ──policy_brief_draft──▶ pacote PB-001�
 
 ### Exemplos
 
-São os pontos de entrada reais do plugin; instale uma vez e chame um. A saída abaixo é a execução real do plugin contra o seu próprio fixture de teste `PB-001`, não uma ilustração.
+São os pontos de entrada reais do plugin; instale uma vez e chame um. A saída abaixo é a mockup ilustrativo (saída real renderizada) do plugin contra o seu próprio fixture de teste `PB-001`, não uma ilustração.
 
 **Saída detalhada** — ferramenta `policy_brief_draft`, entrada:
 

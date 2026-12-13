@@ -7,7 +7,7 @@
 
 # dsh-policy-brief-draft
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check a policy brief element by element — completeness and data freshness — and get back which row, which column and what is missing, with the verdict left to the reviewer.**
 
@@ -120,9 +120,9 @@ brief checklist (JSON/YAML) ──policy_brief_draft──▶ rule pack PB-001�
 
 ### Examples
 
-![dsh-policy-brief-draft: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-demo.gif)
+![dsh-policy-brief-draft: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-policy-brief-draft/main/docs/assets/dsh-policy-brief-draft-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one. The output below is the plugin's real run against its own `PB-001` test fixture, not an illustration.
 
