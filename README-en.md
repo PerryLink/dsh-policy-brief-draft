@@ -6,7 +6,7 @@
 
 # dsh-policy-brief-draft
 
-Current version `0.2.23`.
+Current version `0.2.24`.
 
 **Check a policy brief element by element — completeness and data freshness — and get back which row, which column and what is missing, with the verdict left to the reviewer.**
 

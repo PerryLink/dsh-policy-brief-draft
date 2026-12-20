@@ -6,7 +6,7 @@
 
 # dsh-policy-brief-draft
 
-Versión actual `0.2.23`。
+Versión actual `0.2.24`。
 
 **Revisa un informe de política elemento por elemento —completitud y frescura de los datos— y devuelve qué fila, qué columna y qué falta, con la conclusión en manos del revisor.**
 
