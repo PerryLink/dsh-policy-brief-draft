@@ -4,5 +4,5 @@
 # composed config. A row's `id` must be unique within the layer stack; `name`
 # resolves the plugin module through the installed package (package.json#main).
 - insert:
-    - id: dsh-policy-brief-draft
+    - id: perrylink-policy-brief-draft
       name: dsh-policy-brief-draft
