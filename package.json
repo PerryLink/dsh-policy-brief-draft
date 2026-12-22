@@ -1,7 +1,7 @@
 {
   "name": "dsh-policy-brief-draft",
   "version": "0.2.25",
-  "description": "政策专报要素核对（按观点、依据、出处与建议核对专报齐备，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 政策专报要素离线核对插件，按观点、依据、出处、数据时效与实施主体检查专报结构齐备性",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-policy-brief-draft-tool-card-2026-12-13.png",
     "samples",
@@ -63,12 +64,12 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "cordis",
-    "policy",
-    "brief",
-    "draft"
+    "policy-brief",
+    "document-check",
+    "compliance",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
