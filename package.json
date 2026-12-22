@@ -1,6 +1,6 @@
 {
   "name": "dsh-policy-brief-draft",
-  "version": "0.2.25",
+  "version": "0.2.26",
   "description": "DeepSeek Harness 政策专报要素离线核对插件，按观点、依据、出处、数据时效与实施主体检查专报结构齐备性",
   "type": "module",
   "main": "lib/index.mjs",
