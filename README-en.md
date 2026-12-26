@@ -28,6 +28,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline lo
 dsh plugin --profile <name> add dsh-policy-brief-draft
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/PB-001-unsafe.json`)*
+
+
 2. Ask the assistant to run the bundled quickstart sample (`samples/quickstart/input/PB-001-unsafe.json`), or execute the local verification script from the repository root:
 
 ```bash
