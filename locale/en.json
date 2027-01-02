@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Policy brief check",
-    "description": "Check a policy brief element by element — completeness and data freshness — and get back which row, which column and what is missing, with the verdict left to the reviewer."
+    "description": "Check a policy brief element by element — completeness and data freshness — and get back which row, which column and what is missing, with the verdict left to the reviewer.",
+    "detail": "docs/MARKET-en.md"
   }
 }
